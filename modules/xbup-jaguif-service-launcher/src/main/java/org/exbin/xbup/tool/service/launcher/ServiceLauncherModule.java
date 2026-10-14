@@ -61,6 +61,7 @@ import org.exbin.jaguif.options.api.OptionsModuleApi;
 import org.exbin.jaguif.options.settings.api.OptionsSettingsModuleApi;
 import org.exbin.jaguif.toolbar.api.ToolBarModuleApi;
 import org.exbin.jaguif.ui.api.UiModuleApi;
+import org.exbin.jaguif.update.check.api.UpdateCheckModuleApi;
 import org.exbin.jaguif.window.api.WindowModuleApi;
 import org.exbin.xbup.core.catalog.XBACatalog;
 import org.exbin.xbup.core.parser.basic.XBHead;
@@ -152,6 +153,7 @@ public class ServiceLauncherModule implements LauncherModule {
             FileModuleApi fileModule = App.getModule(FileModuleApi.class);
             DockingModuleApi dockingModule = App.getModule(DockingModuleApi.class);
             AddonUpdateModuleApi updateModule = App.getModule(AddonUpdateModuleApi.class);
+            UpdateCheckModuleApi updateCheckModule = App.getModule(UpdateCheckModuleApi.class);
 
             languageModule.setAppBundle(bundle);
             uiModule.initSwingUi();
@@ -171,12 +173,12 @@ public class ServiceLauncherModule implements LauncherModule {
             frameModule.init();
             xbupEditorModule.setDevMode(devMode);
             try {
-                updateModule.setUpdateUrl(new URI(bundle.getString("update_url")).toURL());
-                updateModule.setUpdateDownloadUrl(new URI(bundle.getString("update_download_url")).toURL());
+                updateCheckModule.setUpdateUrl(new URI(bundle.getString("update_url")).toURL());
+                updateCheckModule.setUpdateDownloadUrl(new URI(bundle.getString("update_download_url")).toURL());
             } catch (MalformedURLException | URISyntaxException ex) {
                 Logger.getLogger(ServiceLauncherModule.class.getName()).log(Level.SEVERE, null, ex);
             }
-            updateModule.registerDefaultMenuItem();
+            updateCheckModule.registerDefaultMenuItem();
             licenseModule.registerBasicPages();
             licenseModule.registerDefaultMenuItem();
             // helpModule.registerMainMenu();
@@ -222,7 +224,7 @@ public class ServiceLauncherModule implements LauncherModule {
             documentTextModule.registerToolsOptionsMenuActions();
             documentTextModule.registerSettings();
             xbupViewerModule.registerSettings();
-            updateModule.registerSettings();
+            updateCheckModule.registerSettings();
 
             binaryModule.registerCodeAreaPopupEventDispatcher();
 
@@ -238,7 +240,7 @@ public class ServiceLauncherModule implements LauncherModule {
             frameController.loadMainMenu();
             frameController.loadMainToolBar();
             frameController.showFrame();
-            updateModule.checkOnStart(frameController.getFrame());
+            updateCheckModule.checkOnStart(frameController.getFrame());
 
             clientModule.addClientConnectionListener(xbupViewerModule.getClientConnectionListener());
             clientModule.addPluginRepositoryListener((pluginRepository) -> {

@@ -44,6 +44,7 @@ import org.exbin.jaguif.options.api.OptionsStorage;
 import org.exbin.jaguif.options.api.OptionsModuleApi;
 import org.exbin.jaguif.options.settings.api.OptionsSettingsModuleApi;
 import org.exbin.jaguif.ui.api.UiModuleApi;
+import org.exbin.jaguif.update.check.api.UpdateCheckModuleApi;
 import org.exbin.jaguif.window.api.WindowModuleApi;
 import org.exbin.xbup.jaguif.catalog.XbupCatalogModule;
 import org.exbin.xbup.jaguif.service.XbupServiceModule;
@@ -103,18 +104,18 @@ public class ManagerLauncherModule implements LauncherModule {
             AddonUpdateModuleApi updateModule = App.getModule(AddonUpdateModuleApi.class);
             AddonManagerModuleApi addonManagerModule = App.getModule(AddonManagerModuleApi.class);
             addonManagerModule.registerBasicAddonManager();
-            addonManagerModule.setDevMode(devMode);
+            UpdateCheckModuleApi updateCheckModule = App.getModule(UpdateCheckModuleApi.class);
 
             languageModule.setAppBundle(bundle);
             uiModule.initSwingUi();
             frameModule.init();
             try {
-                updateModule.setUpdateUrl(new URI(bundle.getString("update_url")).toURL());
-                updateModule.setUpdateDownloadUrl(new URI(bundle.getString("update_download_url")).toURL());
+                updateCheckModule.setUpdateUrl(new URI(bundle.getString("update_url")).toURL());
+                updateCheckModule.setUpdateDownloadUrl(new URI(bundle.getString("update_download_url")).toURL());
             } catch (MalformedURLException | URISyntaxException ex) {
                 Logger.getLogger(ManagerLauncherModule.class.getName()).log(Level.SEVERE, null, ex);
             }
-            updateModule.registerDefaultMenuItem();
+            updateCheckModule.registerDefaultMenuItem();
             licenseModule.registerBasicPages();
             licenseModule.registerDefaultMenuItem();
             try {
@@ -135,7 +136,7 @@ public class ManagerLauncherModule implements LauncherModule {
             addonManagerModule.registerAddonManagerMenuItem();
 
             uiModule.registerSettings();
-            updateModule.registerSettings();
+            updateCheckModule.registerSettings();
 
             FrameController frameController = frameModule.getFrameController();
 
@@ -147,7 +148,7 @@ public class ManagerLauncherModule implements LauncherModule {
             frameController.loadMainMenu();
             frameController.loadMainToolBar();
             frameController.showFrame();
-            updateModule.checkOnStart(frameController.getFrame());
+            updateCheckModule.checkOnStart(frameController.getFrame());
 
             xbupServiceModule.openConnectionDialog(frameController.getFrame());
         } catch (ParseException ex) {

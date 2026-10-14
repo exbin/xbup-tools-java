@@ -117,7 +117,6 @@ public class AudioEditorLauncherModule implements LauncherModule {
             OptionsSettingsModuleApi optionsSettingsModule = App.getModule(OptionsSettingsModuleApi.class);
             AddonManagerModuleApi addonManagerModule = App.getModule(AddonManagerModuleApi.class);
             addonManagerModule.registerBasicAddonManager();
-            addonManagerModule.setDevMode(devMode);
             ActionManagerModule actionManagerModule = App.getModule(ActionManagerModule.class);
 
             final EditorWaveModule waveEditorModule = App.getModule(EditorWaveModule.class);

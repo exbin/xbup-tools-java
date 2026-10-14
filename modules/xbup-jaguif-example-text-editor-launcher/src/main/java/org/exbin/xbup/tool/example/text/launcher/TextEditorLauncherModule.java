@@ -46,6 +46,7 @@ import org.exbin.jaguif.menu.popup.api.MenuPopupModuleApi;
 import org.exbin.jaguif.operation.undo.api.OperationUndoModuleApi;
 import org.exbin.jaguif.options.api.OptionsModuleApi;
 import org.exbin.jaguif.options.settings.api.OptionsSettingsModuleApi;
+import org.exbin.jaguif.print.api.PrintModuleApi;
 import org.exbin.jaguif.text.encoding.TextEncodingModule;
 import org.exbin.jaguif.toolbar.api.ToolBarModuleApi;
 import org.exbin.jaguif.ui.api.UiModuleApi;
@@ -115,13 +116,13 @@ public class TextEditorLauncherModule implements LauncherModule {
             LicenseModuleApi licenseModule = App.getModule(LicenseModuleApi.class);
             OperationUndoModuleApi undoModule = App.getModule(OperationUndoModuleApi.class);
             FileModuleApi fileModule = App.getModule(FileModuleApi.class);
+            PrintModuleApi printModule = App.getModule(PrintModuleApi.class);
             OptionsSettingsModuleApi optionsSettingsModule = App.getModule(OptionsSettingsModuleApi.class);
             TextEncodingModule textEncodingModule = App.getModule(TextEncodingModule.class);
             DocumentTextModule documentTextModule = App.getModule(DocumentTextModule.class);
             XbupDocumentTextModule xbupDocumentTextModule = App.getModule(XbupDocumentTextModule.class);
             AddonManagerModuleApi addonManagerModule = App.getModule(AddonManagerModuleApi.class);
             addonManagerModule.registerBasicAddonManager();
-            addonManagerModule.setDevMode(devMode);
             ActionManagerModule actionManagerModule = App.getModule(ActionManagerModule.class);
 
             // TODO From module instead
@@ -162,7 +163,7 @@ public class TextEditorLauncherModule implements LauncherModule {
             documentTextModule.registerTextPopupMenu();
 
             documentTextModule.registerPropertiesMenu();
-            documentTextModule.registerPrintMenu();
+            printModule.registerPrintMenu();
 
             addonManagerModule.registerAddonManagerMenuItem();
             

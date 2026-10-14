@@ -43,6 +43,7 @@ import org.exbin.bined.jaguif.component.BinedComponentModule;
 import org.exbin.bined.jaguif.inspector.BinedInspectorModule;
 import org.exbin.bined.jaguif.viewer.BinedViewerModule;
 import org.exbin.bined.jaguif.viewer.settings.BinaryAppearanceOptions;
+import org.exbin.jaguif.addon.catalog.api.AddonCatalogModuleApi;
 import org.exbin.xbup.jaguif.client.api.ClientModuleApi;
 import org.exbin.jaguif.docking.api.DockingModuleApi;
 import org.exbin.jaguif.docking.api.DocumentDocking;
@@ -69,6 +70,7 @@ import org.exbin.xbup.core.catalog.XBACatalog;
 import org.exbin.xbup.core.parser.basic.XBHead;
 import org.exbin.jaguif.frame.api.FrameController;
 import org.exbin.jaguif.options.api.OptionsStorage;
+import org.exbin.jaguif.update.check.api.UpdateCheckModuleApi;
 
 /**
  * XBUP browser launcher module.
@@ -167,9 +169,11 @@ public class BrowserLauncherModule implements LauncherModule {
             DockingMultiModuleApi dockingMultiModule = App.getModule(DockingMultiModuleApi.class);
             AddonUpdateModuleApi updateModule = App.getModule(AddonUpdateModuleApi.class);
             AddonManagerModuleApi addonManagerModule = App.getModule(AddonManagerModuleApi.class);
+            addonManagerModule.registerBasicCategories();
             addonManagerModule.registerBasicAddonManager();
-            addonManagerModule.setDevMode(devMode);
+            AddonCatalogModuleApi addonCatalogModule = App.getModule(AddonCatalogModuleApi.class);
             ActionManagerModule actionManagerModule = App.getModule(ActionManagerModule.class);
+            UpdateCheckModuleApi updateCheckModule = App.getModule(UpdateCheckModuleApi.class);
 
             languageModule.setAppBundle(bundle);
             uiModule.initSwingUi();
@@ -201,12 +205,12 @@ public class BrowserLauncherModule implements LauncherModule {
             frameModule.init();
             xbupViewerModule.setDevMode(devMode);
             try {
-                updateModule.setUpdateUrl(new URI(bundle.getString("update_url")).toURL());
-                updateModule.setUpdateDownloadUrl(new URI(bundle.getString("update_download_url")).toURL());
+                updateCheckModule.setUpdateUrl(new URI(bundle.getString("update_url")).toURL());
+                updateCheckModule.setUpdateDownloadUrl(new URI(bundle.getString("update_download_url")).toURL());
             } catch (MalformedURLException | URISyntaxException ex) {
                 Logger.getLogger(BrowserLauncherModule.class.getName()).log(Level.SEVERE, null, ex);
             }
-            updateModule.registerDefaultMenuItem();
+            updateCheckModule.registerDefaultMenuItem();
             licenseModule.registerBasicPages();
             licenseModule.registerDefaultMenuItem();
             // helpModule.registerMainMenu();
@@ -259,7 +263,7 @@ public class BrowserLauncherModule implements LauncherModule {
             binaryViewerModule.registerSettings();
             binedInspectorModule.registerSettings();
             xbupViewerModule.registerSettings();
-            updateModule.registerSettings();
+            updateCheckModule.registerSettings();
 
             addonManagerModule.registerAddonManagerMenuItem();
 
@@ -283,7 +287,7 @@ public class BrowserLauncherModule implements LauncherModule {
             if (dockingType == BasicDockingType.SINGLE) {
                 // TODO ((XbupFileHandler) editorProvider.getActiveFile().get()).postWindowOpened();
             }
-            updateModule.checkOnStart(frameHandler.getFrame());
+            updateCheckModule.checkOnStart(frameHandler.getFrame());
 
             clientModule.addClientConnectionListener(xbupViewerModule.getClientConnectionListener());
             clientModule.addPluginRepositoryListener((pluginRepository) -> {
