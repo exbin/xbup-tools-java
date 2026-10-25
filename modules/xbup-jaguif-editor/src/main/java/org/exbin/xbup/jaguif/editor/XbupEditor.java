@@ -62,4 +62,8 @@ public class XbupEditor {
     public JComponent getComponent() {
         return pagesPanel;
     }
+
+    public XbupTree getXbupTree() {
+        return xbupTree;
+    }
 }

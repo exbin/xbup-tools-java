@@ -23,6 +23,7 @@ import org.jspecify.annotations.NullMarked;
 import javax.swing.JComponent;
 import javax.swing.JToggleButton;
 import org.exbin.jaguif.tabpages.api.TabPagesComponent;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Xbup pages panel.
@@ -30,11 +31,11 @@ import org.exbin.jaguif.tabpages.api.TabPagesComponent;
 @NullMarked
 public class XbupPagesPanel extends javax.swing.JPanel {
 
-    private final List<PageRecord> pageRecords = new ArrayList<>();
-    private int activePage = 0;
-    private JComponent borderComponent = null;
-    private String preferredPageId = null;
-    private boolean updateMode = false;
+    protected final List<PageRecord> pageRecords = new ArrayList<>();
+    protected int activePage = 0;
+    protected @Nullable JComponent borderComponent = null;
+    protected @Nullable String preferredPageId = null;
+    protected boolean updateMode = false;
 
     public XbupPagesPanel() {
         initComponents();

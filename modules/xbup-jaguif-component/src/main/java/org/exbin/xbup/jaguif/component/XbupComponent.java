@@ -15,52 +15,27 @@
  */
 package org.exbin.xbup.jaguif.component;
 
-import java.awt.Component;
 import org.jspecify.annotations.NullMarked;
 import org.exbin.jaguif.context.api.ContextComponent;
 import org.exbin.jaguif.utils.ComponentProvider;
 import org.exbin.xbup.core.catalog.XBACatalog;
-import org.exbin.xbup.parser_tree.XBTTreeDocument;
 import org.exbin.xbup.plugin.XBPluginRepository;
 
 /**
- * XBUP component.
+ * XBUP component interface.
  */
 @NullMarked
-public class XbupComponent implements ContextComponent, ComponentProvider {
+public interface XbupComponent extends ContextComponent, ComponentProvider {
 
-    protected XbupTree xbupTree;
+    XbupTree getXbupTree();
 
-    public XbupComponent() {
-        xbupTree = new XbupTree(new XBTTreeDocument());
-    }
+    void setXbupTree(XbupTree xbupTree);
 
-    @Override
-    public Component getComponent() {
-        return null;
-    }
+    XBACatalog getCatalog();
 
-    public XbupTree getXbupTree() {
-        return xbupTree;
-    }
+    void setCatalog(XBACatalog catalog);
 
-    public void setXbupTree(XbupTree xbupTree) {
-        this.xbupTree = xbupTree;
-    }
+    XBPluginRepository getPluginRepository();
 
-    public XBACatalog getCatalog() {
-        return xbupTree.getCatalog();
-    }
-
-    public void setCatalog(XBACatalog catalog) {
-        xbupTree.setCatalog(catalog);
-    }
-
-    public XBPluginRepository getPluginRepository() {
-        return xbupTree.getPluginRepository();
-    }
-
-    public void setPluginRepository(XBPluginRepository pluginRepository) {
-        xbupTree.setPluginRepository(pluginRepository);
-    }
+    void setPluginRepository(XBPluginRepository pluginRepository);
 }

@@ -23,21 +23,23 @@ import org.exbin.jaguif.action.api.clipboard.TextClipboardOperationController;
 import org.exbin.jaguif.operation.undo.api.UndoRedoController;
 import org.exbin.jaguif.search.api.ContextSearch;
 import org.exbin.jaguif.utils.ClipboardUtils;
+import org.exbin.xbup.core.catalog.XBACatalog;
 import org.exbin.xbup.jaguif.component.XbupComponent;
 import org.exbin.xbup.jaguif.component.XbupTree;
 import org.exbin.xbup.jaguif.component.gui.XBDocTreeTransferHandler;
 import org.exbin.xbup.operation.undo.UndoRedo;
 import org.exbin.xbup.operation.undo.XBTLinearUndo;
 import org.exbin.xbup.parser_tree.XBTTreeDocument;
+import org.exbin.xbup.plugin.XBPluginRepository;
 import org.jspecify.annotations.Nullable;
 
 /**
  * Block editor component.
  */
 @NullMarked
-public class XbupEditorComponent extends XbupComponent implements TextClipboardOperationController, UndoRedoController{
+public class XbupEditorComponent implements XbupComponent, TextClipboardOperationController, UndoRedoController{
     
-    protected XbupEditor xbupEditor;
+    protected final XbupEditor xbupEditor = new XbupEditor();
     protected UndoRedo undoRedo;
     protected @Nullable ContextSearch searchController;
 
@@ -51,7 +53,7 @@ public class XbupEditorComponent extends XbupComponent implements TextClipboardO
 
     @Override
     public void setXbupTree(XbupTree xbupTree) {
-        super.setXbupTree(xbupTree);
+        xbupEditor.setXbupTree(xbupTree);
         undoRedo = new XBTLinearUndo((XBTTreeDocument) xbupTree.getDocument());
     }
 
@@ -120,6 +122,31 @@ public class XbupEditorComponent extends XbupComponent implements TextClipboardO
     public boolean canDelete() {
         // TODO
         return false;
+    }
+
+    @Override
+    public XbupTree getXbupTree() {
+        return xbupEditor.getXbupTree();
+    }
+
+    @Override
+    public XBACatalog getCatalog() {
+        return xbupEditor.getXbupTree().getCatalog();
+    }
+
+    @Override
+    public void setCatalog(XBACatalog catalog) {
+        xbupEditor.getXbupTree().setCatalog(catalog);
+    }
+
+    @Override
+    public XBPluginRepository getPluginRepository() {
+        return xbupEditor.getXbupTree().getPluginRepository();
+    }
+
+    @Override
+    public void setPluginRepository(XBPluginRepository pluginRepository) {
+        xbupEditor.getXbupTree().setPluginRepository(pluginRepository);
     }
 
     @Override

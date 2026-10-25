@@ -116,11 +116,6 @@ public class XbupTreeDocument implements XbupDocument, ComponentDocument, FileDo
         stateManagement.changeActiveState(DialogParentComponent.class, (DialogParentComponent) xbupComponent::getComponent);
     }
 
-    public void notifyModified() {
-        // TODO Replace with content update messaging
-        // xbupComponent.setXbupTree(xbupTree);
-    }
-
     /*
     @Override
     public void notifyChange(OperationEvent event) {
@@ -152,15 +147,17 @@ public class XbupTreeDocument implements XbupDocument, ComponentDocument, FileDo
     }
 
     public void loadFromResourcePath(Class<?> classInstance, String resourcePath) throws IOException {
-        ((XbupEditableTree) xbupComponent.getXbupTree()).fromStreamUB(classInstance.getResourceAsStream(resourcePath));
-        // TODO xbupTree.processSpec();
+        XbupEditableTree xbupTree = (XbupEditableTree) xbupComponent.getXbupTree();
+        xbupTree.fromStreamUB(classInstance.getResourceAsStream(resourcePath));
         xbupComponent.getUndoRedo().clear();
-        notifyModified();
+        xbupComponent.setXbupTree(xbupTree);
     }
 
     public void newFile() {
-        ((XbupEditableTree) xbupComponent.getXbupTree()).clear();
+        XbupEditableTree xbupTree = (XbupEditableTree) xbupComponent.getXbupTree();
+        xbupTree.clear();
         xbupComponent.getUndoRedo().clear();
+        xbupComponent.setXbupTree(xbupTree);
     }
 
     @Override
@@ -215,9 +212,11 @@ public class XbupTreeDocument implements XbupDocument, ComponentDocument, FileDo
     public void loadFromFile(URI fileUri, FileType fileType) throws FileNotFoundException, IOException {
         File file = new File(fileUri);
         FileInputStream fileStream = new FileInputStream(file);
-        ((XbupEditableTree) xbupComponent.getXbupTree()).fromStreamUB(fileStream);
-        // TODO xbupTree.processSpec();
+        XbupEditableTree xbupTree = (XbupEditableTree) xbupComponent.getXbupTree();
+        xbupTree.fromStreamUB(fileStream);
         xbupComponent.getUndoRedo().clear();
+        xbupComponent.setXbupTree(xbupTree);
+        // TODO xbupTree.processSpec();
     }
 
     public void saveToFile(URI fileUri, FileType fileType) throws IOException {
