@@ -46,9 +46,11 @@ import org.exbin.jaguif.operation.undo.api.ContextUndoRedo;
 import org.exbin.jaguif.search.api.ContextSearch;
 import org.exbin.xbup.core.block.XBTBlock;
 import org.exbin.xbup.core.block.declaration.XBBlockDecl;
+import org.exbin.xbup.core.catalog.XBACatalog;
 import org.exbin.xbup.jaguif.component.XbupEditableTree;
 import org.exbin.xbup.jaguif.component.XbupTree;
 import org.exbin.xbup.jaguif.editor.XbupEditorComponent;
+import org.exbin.xbup.plugin.XBPluginRepository;
 
 /**
  * XBUP tree document.
@@ -230,6 +232,16 @@ public class XbupTreeDocument implements XbupDocument, ComponentDocument, FileDo
     @Override
     public XbupTree getXbupTree() {
         return xbupComponent.getXbupTree();
+    }
+
+    @Override
+    public XBACatalog getCatalog() {
+        return xbupComponent.getCatalog();
+    }
+
+    @Override
+    public XBPluginRepository getPluginRepository() {
+        return xbupComponent.getPluginRepository();
     }
 
     /**

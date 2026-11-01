@@ -17,7 +17,9 @@ package org.exbin.xbup.jaguif.document;
 
 import org.exbin.jaguif.document.api.ContextDocument;
 import org.exbin.jaguif.document.api.NamedDocument;
+import org.exbin.xbup.core.catalog.XBACatalog;
 import org.exbin.xbup.jaguif.component.XbupTree;
+import org.exbin.xbup.plugin.XBPluginRepository;
 import org.jspecify.annotations.NullMarked;
 
 /**
@@ -26,5 +28,24 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 public interface XbupDocument extends NamedDocument, ContextDocument {
 
+    /**
+     * Returns content tree.
+     *
+     * @return content tree
+     */
     XbupTree getXbupTree();
+
+    /**
+     * Returns document catalog.
+     *
+     * @return document catalog
+     */
+    XBACatalog getCatalog();
+
+    /**
+     * Returns plugin repository.
+     *
+     * @return plugin repository
+     */
+    XBPluginRepository getPluginRepository();
 }
