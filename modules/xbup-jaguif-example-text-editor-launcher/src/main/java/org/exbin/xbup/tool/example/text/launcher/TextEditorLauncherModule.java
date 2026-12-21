@@ -47,6 +47,7 @@ import org.exbin.jaguif.operation.undo.api.OperationUndoModuleApi;
 import org.exbin.jaguif.options.api.OptionsModuleApi;
 import org.exbin.jaguif.options.settings.api.OptionsSettingsModuleApi;
 import org.exbin.jaguif.print.api.PrintModuleApi;
+import org.exbin.jaguif.search.api.SearchModuleApi;
 import org.exbin.jaguif.text.encoding.TextEncodingModule;
 import org.exbin.jaguif.toolbar.api.ToolBarModuleApi;
 import org.exbin.jaguif.ui.api.UiModuleApi;
@@ -152,8 +153,10 @@ public class TextEditorLauncherModule implements LauncherModule {
             documentTextModule.registerFileTypes();
             xbupDocumentTextModule.registerFileTypes();
             xbupDocumentTextModule.registerDocument();
-            documentTextModule.registerEditFindMenuActions();
-            documentTextModule.registerEditFindToolBarActions();
+
+            final SearchModuleApi searchModule = App.getModule(SearchModuleApi.class);
+            searchModule.registerEditFindMenuActions();
+            searchModule.registerEditFindToolBarActions();
             documentTextModule.registerToolsOptionsMenuActions();
             documentTextModule.registerOptionsMenuPanels();
             documentTextModule.registerWordWrapping();

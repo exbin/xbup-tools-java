@@ -66,6 +66,7 @@ import org.exbin.jaguif.operation.undo.api.OperationUndoModuleApi;
 import org.exbin.jaguif.options.api.OptionsModuleApi;
 import org.exbin.jaguif.options.api.OptionsStorage;
 import org.exbin.jaguif.options.settings.api.OptionsSettingsModuleApi;
+import org.exbin.jaguif.search.api.SearchModuleApi;
 import org.exbin.jaguif.toolbar.api.ToolBarModuleApi;
 import org.exbin.jaguif.ui.api.UiModuleApi;
 import org.exbin.jaguif.ui.theme.api.UiThemeModuleApi;
@@ -237,7 +238,8 @@ public class EditorLauncherModule implements LauncherModule {
 
             optionsSettingsModule.registerMenuAction();
 
-            documentTextModule.registerEditFindMenuActions();
+            final SearchModuleApi searchModule = App.getModule(SearchModuleApi.class);
+            searchModule.registerEditFindMenuActions();
             documentTextModule.registerWordWrapping();
             documentTextModule.registerGoToLine();
             //                textEditorModule.registerPrintMenu();

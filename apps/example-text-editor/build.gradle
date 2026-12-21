@@ -46,6 +46,8 @@ dependencies {
     implementation moduleDep('Jaguif', 'org.exbin.jaguif', 'core', 'jaguif-core')
     implementation moduleDep('Jaguif', 'org.exbin.jaguif', 'core', 'jaguif-basic')
     implementation moduleDep('Jaguif', 'org.exbin.jaguif', 'core', 'jaguif-addon')
+    implementation moduleDep('Jaguif', 'org.exbin.jaguif', 'modules', 'jaguif-addon-update')
+    implementation moduleDep('Jaguif', 'org.exbin.jaguif', 'modules', 'jaguif-search')
     implementation moduleDep('XbupToolsJava', 'org.exbin.xbup.jaguif', 'modules', 'xbup-jaguif-document-text')
     implementation moduleDep('XbupToolsJava', 'org.exbin.xbup.jaguif', 'modules', 'xbup-jaguif-example-text-editor-launcher')
     implementation 'com.formdev:flatlaf-desktop:3.2'

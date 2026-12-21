@@ -26,13 +26,12 @@ import org.apache.commons.cli.Options;
 import org.apache.commons.cli.ParseException;
 import org.exbin.jaguif.App;
 import org.exbin.jaguif.LauncherModule;
-import org.exbin.jaguif.basic.BasicApplication;
 import org.exbin.jaguif.language.api.LanguageModuleApi;
 import org.exbin.jaguif.options.api.OptionsStorage;
 import org.exbin.jaguif.options.api.OptionsModuleApi;
 
 /**
- * XBUP editor launcher module.
+ * XBUP shell launcher module.
  */
 @NullMarked
 public class ShellLauncherModule implements LauncherModule {
@@ -55,8 +54,6 @@ public class ShellLauncherModule implements LauncherModule {
             opt.addOption("dsn", true, "The data source to use");
             opt.addOption("dev", false, "Development mode");
 
-            BasicApplication app = BasicApplication.createApplication(ShellLauncherModule.class);
-            app.setAppDirectory(ShellLauncherModule.class);
             BasicParser parser = new BasicParser();
             CommandLine cl = parser.parse(opt, args);
 
@@ -66,7 +63,7 @@ public class ShellLauncherModule implements LauncherModule {
             } else {
 //                System.out.println(cl.getOptionValue("u"));
 //                System.out.println(cl.getOptionValue("dsn"));
-                Prompt prompt = new Prompt(app);
+                Prompt prompt = new Prompt();
                 prompt.run(null);
             }
         } catch (ParseException ex) {

@@ -22,9 +22,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.jspecify.annotations.NullMarked;
 import org.exbin.jaguif.App;
-import org.exbin.jaguif.basic.BasicApplication;
 import org.exbin.jaguif.ApplicationBundleKeys;
-import org.exbin.jaguif.language.api.LanguageModuleApi;
 
 /**
  * Shell browser tool for XBUP document.
@@ -32,12 +30,10 @@ import org.exbin.jaguif.language.api.LanguageModuleApi;
 @NullMarked
 public class Prompt {
 
-    private final BasicApplication app;
     private File file;
     private String path;
 
-    public Prompt(BasicApplication app) {
-        this.app = app;
+    public Prompt() {
     }
 
     /**

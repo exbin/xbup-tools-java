@@ -70,6 +70,7 @@ import org.exbin.xbup.core.catalog.XBACatalog;
 import org.exbin.xbup.core.parser.basic.XBHead;
 import org.exbin.jaguif.frame.api.FrameController;
 import org.exbin.jaguif.options.api.OptionsStorage;
+import org.exbin.jaguif.search.api.SearchModuleApi;
 import org.exbin.jaguif.update.check.api.UpdateCheckModuleApi;
 
 /**
@@ -244,7 +245,8 @@ public class BrowserLauncherModule implements LauncherModule {
 
             optionsSettingsModule.registerMenuAction();
 
-            documentTextModule.registerEditFindMenuActions();
+            final SearchModuleApi searchModule = App.getModule(SearchModuleApi.class);
+            searchModule.registerEditFindMenuActions();
             documentTextModule.registerWordWrapping();
             documentTextModule.registerGoToLine();
             //                textEditorModule.registerPrintMenu();

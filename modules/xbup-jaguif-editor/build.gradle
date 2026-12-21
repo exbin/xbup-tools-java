@@ -32,6 +32,7 @@ dependencies {
     implementation moduleDep('BinedLibJava', 'org.exbin.bined', 'modules', 'bined-core')
     implementation moduleDep('BinedLibJava', 'org.exbin.bined', 'modules', 'bined-swing')
     implementation moduleDep('BinedLibJava', 'org.exbin.bined', 'modules', 'bined-section')
+    implementation moduleDep('BinedLibJava', 'org.exbin.bined', 'modules', 'bined-operation')
     implementation moduleDep('BinedLibJava', 'org.exbin.bined', 'modules', 'bined-swing-section')
     implementation moduleDep('BinedLibJava', 'org.exbin.bined', 'modules', 'bined-operation-swing')
     implementation moduleDep('BinedLibJava', 'org.exbin.bined', 'modules', 'bined-highlight-swing')
