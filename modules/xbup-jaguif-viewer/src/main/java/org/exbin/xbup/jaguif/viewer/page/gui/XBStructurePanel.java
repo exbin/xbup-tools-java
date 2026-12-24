@@ -38,6 +38,7 @@ import org.exbin.xbup.core.catalog.XBACatalog;
 import org.exbin.xbup.jaguif.component.XbupTree;
 import org.exbin.xbup.jaguif.component.gui.XBDocTreePanel;
 import org.exbin.xbup.jaguif.viewer.page.XbupViewerBlockPage;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Panel for document structure visualization.
@@ -54,7 +55,7 @@ public class XBStructurePanel extends javax.swing.JPanel {
     private final XBBlockListPanel blockListPanel;
     private List<XbupViewerBlockPage> blockPages = new ArrayList<>();
     private int activeViewerIndex = -1;
-    private XbupViewerBlockPage activeViewer = null;
+    private @Nullable XbupViewerBlockPage activeViewer = null;
 
     public XBStructurePanel() {
         initComponents();

@@ -36,7 +36,6 @@ import org.exbin.jaguif.menu.api.MenuModuleApi;
 public class XbupExamplesModule implements Module {
 
     public static final String MODULE_ID = ModuleUtils.getModuleIdByApi(XbupExamplesModule.class);
-
     public static final String SAMPLE_FILE_SUBMENU_ID = MODULE_ID + ".sampleFileSubMenu";
 
     private ResourceBundle resourceBundle;

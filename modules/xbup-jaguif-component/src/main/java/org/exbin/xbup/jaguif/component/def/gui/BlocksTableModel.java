@@ -32,7 +32,7 @@ import org.exbin.xbup.jaguif.component.gui.BlocksTableItem;
 public class BlocksTableModel extends AbstractTableModel {
 
     private final ResourceBundle resourceBundle = App.getModule(LanguageModuleApi.class).getBundle(BlocksTableModel.class);
-    private List<BlocksTableItem> blocks;
+    private List<BlocksTableItem> blocks = new ArrayList<>();
 
     private final String[] columnNames;
     private Class[] columnTypes = new Class[]{
@@ -47,7 +47,6 @@ public class BlocksTableModel extends AbstractTableModel {
             resourceBundle.getString("itemType"),
             resourceBundle.getString("itemValue")
         };
-        blocks = new ArrayList<>();
     }
 
     @Override

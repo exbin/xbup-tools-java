@@ -91,7 +91,7 @@ public class BlocksEditor {
         editActions = new DefaultEditItemActions(EditItemMode.DIALOG);
         init();
     }
-    
+
     private void init() {
         ToolBarModuleApi toolBarModule = App.getModule(ToolBarModuleApi.class);
         ToolBarManagement toolBarManager = toolBarModule.createToolBarManager();
@@ -166,7 +166,7 @@ public class BlocksEditor {
         };
         stateManager.changeActiveState(ContextEditItem.class, contextEditItem);
         editorPanel.addSelectionListener((lse) -> {
-            stateManager.changeActiveState(ContextEditItem.class, contextEditItem);        
+            stateManager.changeActiveState(ContextEditItem.class, contextEditItem);
         });
         ContextMonitoringRegistration monitoringRegistrar = contextModule.createMonitoringRegistrator();
         toolBarManager.buildIconToolBar(editorPanel.getToolBar(), TOOLBAR_ID, monitoringRegistrar);
@@ -179,7 +179,6 @@ public class BlocksEditor {
         popupMenu.add(editAttributeMenuItem);
 
         // TODO editorPanel.getSideToolBar(editActions);
-
         editorPanel.setPanelPopup(popupMenu);
         editorPanel.setBlocksTableModel(blocksTableModel);
     }

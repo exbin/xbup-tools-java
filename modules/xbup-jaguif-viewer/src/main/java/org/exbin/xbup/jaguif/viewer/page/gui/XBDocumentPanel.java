@@ -44,7 +44,7 @@ public class XBDocumentPanel extends javax.swing.JPanel {
     private List<XbupViewerBlockPage> blockPages = new ArrayList<>();
     private List<ViewerChangedListener> viewerChangedListeners = new ArrayList<>();
     private int activeViewerIndex = -1;
-    private XbupViewerBlockPage activeViewer = null;
+    private @Nullable XbupViewerBlockPage activeViewer = null;
 
     public XBDocumentPanel() {
         initComponents();

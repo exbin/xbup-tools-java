@@ -23,6 +23,7 @@ import org.exbin.jaguif.options.settings.api.SettingsComponent;
 import org.exbin.jaguif.options.settings.api.SettingsModifiedListener;
 import org.exbin.jaguif.language.api.LanguageModuleApi;
 import org.exbin.jaguif.options.settings.api.SettingsOptionsProvider;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Catalog connection options panel.
@@ -32,7 +33,7 @@ public class ServiceConnectionPanel extends javax.swing.JPanel implements Settin
 
     protected final ResourceBundle resourceBundle = App.getModule(LanguageModuleApi.class).getBundle(ServiceConnectionPanel.class);
 
-    protected SettingsModifiedListener settingsModifiedListener;
+    protected @Nullable SettingsModifiedListener settingsModifiedListener;
     public final String DEFAULT_CATALOG_UPDATE_CONNECTION = "";
     // private XBTextEditorFrame frame;
 

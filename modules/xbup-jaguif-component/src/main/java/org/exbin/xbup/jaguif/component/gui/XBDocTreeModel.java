@@ -34,7 +34,7 @@ import org.exbin.xbup.jaguif.component.XbupTree;
 @NullMarked
 public class XBDocTreeModel implements TreeModel {
 
-    private XbupTree xbupTree = null;
+    private @Nullable XbupTree xbupTree = null;
     private final List<TreeModelListener> treeModelListeners = new ArrayList<>();
 
     public XBDocTreeModel() {

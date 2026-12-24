@@ -36,7 +36,7 @@ public class CatalogsListTableModel extends AbstractTableModel {
 
     @Override
     public int getColumnCount() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return 1;
     }
 
     @Override

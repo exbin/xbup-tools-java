@@ -26,6 +26,6 @@ public class CatalogsListPanelTest {
 
     @Test
     public void testPanel() {
-        // TODO TestApplication.run(() -> WindowUtils.wrapInWindow(new CatalogsListPanel()));
+        TestApplication.run(() -> WindowUtils.wrapInWindow(new CatalogsListPanel()));
     }
 }

@@ -31,7 +31,7 @@ import org.exbin.jaguif.language.api.LanguageModuleApi;
 public class XBPropertyTableModel extends AbstractTableModel {
 
     private final ResourceBundle resourceBundle = App.getModule(LanguageModuleApi.class).getBundle(XBPropertyTablePanel.class);
-    private List<XBPropertyTableItem> parameters;
+    private List<XBPropertyTableItem> parameters = new ArrayList<>();
 
     private final String[] columnNames;
     private Class[] columnTypes = new Class[]{
@@ -41,7 +41,6 @@ public class XBPropertyTableModel extends AbstractTableModel {
 
     public XBPropertyTableModel() {
         columnNames = new String[]{"Property", "Value"};
-        parameters = new ArrayList<>();
     }
 
     @Override

@@ -47,6 +47,7 @@ import org.exbin.xbup.jaguif.component.XbupComponent;
 import org.exbin.xbup.jaguif.component.XbupTree;
 import org.exbin.xbup.jaguif.component.gui.BinaryToolbarPanel;
 import org.exbin.xbup.parser_tree.XBTTreeDocument;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Binary viewer of document.
@@ -60,7 +61,7 @@ public class BinaryPage extends AbstractTabPagesComponent implements XbupViewerP
     protected final JPanel wrapperPanel = new JPanel(new BorderLayout());
     protected final BinEdDataComponent binaryComponent = new BinEdDataComponent(new BinEdComponentPanel());
     protected final BinaryToolbarPanel binaryToolbarPanel = new BinaryToolbarPanel();
-    protected XbupTree xbupTree = null;
+    protected @Nullable XbupTree xbupTree = null;
 
     protected GoToPositionAction goToPositionAction;
     protected EncodingsManager encodingsManager;

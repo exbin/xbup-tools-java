@@ -138,7 +138,6 @@ public class XbupTreeDocument implements XbupDocument, ComponentDocument, FileDo
             // TODO
         }
     } */
-
     @Nullable
     public XBTBlock getRoot() {
         return xbupComponent.getXbupTree().getRootBlock().orElse(null);

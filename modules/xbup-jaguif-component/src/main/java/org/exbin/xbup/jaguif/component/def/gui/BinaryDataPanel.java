@@ -28,6 +28,7 @@ import org.exbin.bined.jaguif.component.gui.BinEdComponentPanel;
 import org.exbin.xbup.jaguif.component.gui.ToolBarSidePanel;
 import org.exbin.jaguif.language.api.LanguageModuleApi;
 import org.exbin.xbup.operation.undo.UndoRedo;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Binary data panel.
@@ -38,7 +39,7 @@ public class BinaryDataPanel extends javax.swing.JPanel {
     private final java.util.ResourceBundle resourceBundle = App.getModule(LanguageModuleApi.class).getBundle(BinaryDataPanel.class);
     private final ToolBarSidePanel toolBarPanel = new ToolBarSidePanel();
 
-    private BinEdComponentPanel componentPanel = null;
+    private @Nullable BinEdComponentPanel componentPanel = null;
     private JPopupMenu dataPopupMenu;
     private UndoRedo undoRedo;
 

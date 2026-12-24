@@ -34,7 +34,7 @@ import org.exbin.xbup.core.block.XBTDefaultBlock;
 @NullMarked
 public class XBDocTreeModel implements TreeModel {
 
-    private XbupTreeDocument treeDocument = null;
+    private @Nullable XbupTreeDocument treeDocument = null;
     private final List<TreeModelListener> treeModelListeners = new ArrayList<>();
 
     public XBDocTreeModel() {

@@ -38,7 +38,7 @@ public class ImportDataAction extends AbstractAction {
     protected final ResourceBundle resourceBundle = App.getModule(LanguageModuleApi.class).getBundle(ImportDataAction.class);
 
     protected Component parentComponent;
-    protected File resultFile;
+    protected @Nullable File resultFile;
 
     public ImportDataAction() {
     }

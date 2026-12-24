@@ -30,6 +30,7 @@ import org.exbin.xbup.parser_tree.XBTTreeDocument;
 import org.exbin.xbup.parser_tree.XBTTreeNode;
 import org.exbin.xbup.plugin.XBPluginRepository;
 import org.exbin.xbup.plugin.XBRowEditor;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Property table cell renderer.
@@ -41,8 +42,8 @@ public class XBPropertyTableCellEditor extends DefaultCellEditor {
     private XBPluginRepository pluginRepository;
     private final XBTTreeDocument doc;
     private XBTTreeNode node;
-    private XBRowEditor rowEditor = null;
-    private JComponent rowEditorComponent = null;
+    private @Nullable XBRowEditor rowEditor = null;
+    private @Nullable JComponent rowEditorComponent = null;
 
     public XBPropertyTableCellEditor(XBTTreeNode node, XBTTreeDocument doc) {
         super(new JTextField());

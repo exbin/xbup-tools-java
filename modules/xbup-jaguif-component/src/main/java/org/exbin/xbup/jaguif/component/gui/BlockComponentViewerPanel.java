@@ -35,6 +35,7 @@ import org.exbin.xbup.parser_tree.XBTTreeWriter;
 import org.exbin.xbup.plugin.XBCatalogPlugin;
 import org.exbin.xbup.plugin.XBComponentViewer;
 import org.exbin.xbup.plugin.XBComponentViewerCatalogPlugin;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Single component viewer panel.
@@ -43,7 +44,7 @@ import org.exbin.xbup.plugin.XBComponentViewerCatalogPlugin;
 public class BlockComponentViewerPanel extends javax.swing.JPanel {
 
     private XBACatalog catalog;
-    private JComponent component = null;
+    private @Nullable JComponent component = null;
     private final java.util.ResourceBundle resourceBundle = App.getModule(LanguageModuleApi.class).getBundle(BlockComponentViewerPanel.class);
 
     public BlockComponentViewerPanel() {

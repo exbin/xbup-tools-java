@@ -36,6 +36,7 @@ import org.exbin.xbup.plugin.XBCatalogPlugin;
 import org.exbin.xbup.plugin.XBComponentEditor;
 import org.exbin.xbup.plugin.XBComponentEditorCatalogPlugin;
 import org.exbin.xbup.jaguif.editor.page.XbupEditorPage;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Single component editor panel.
@@ -44,7 +45,7 @@ import org.exbin.xbup.jaguif.editor.page.XbupEditorPage;
 public class BlockComponentEditorPanel extends javax.swing.JPanel {
 
     private XBACatalog catalog;
-    private JComponent component = null;
+    private @Nullable JComponent component = null;
     private final java.util.ResourceBundle resourceBundle = App.getModule(LanguageModuleApi.class).getBundle(BlockComponentEditorPanel.class);
 
     public BlockComponentEditorPanel() {

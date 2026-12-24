@@ -18,6 +18,7 @@ package org.exbin.xbup.jaguif.component.gui;
 import java.awt.BorderLayout;
 import org.jspecify.annotations.NullMarked;
 import javax.swing.JToolBar;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Panel with side toolbar.
@@ -25,7 +26,7 @@ import javax.swing.JToolBar;
 @NullMarked
 public class ToolBarSidePanel extends javax.swing.JPanel {
 
-    private JToolBar toolBar = null;
+    private @Nullable JToolBar toolBar = null;
     private ToolBarPosition toolBarPosition = ToolBarPosition.LEFT;
 
     public ToolBarSidePanel() {

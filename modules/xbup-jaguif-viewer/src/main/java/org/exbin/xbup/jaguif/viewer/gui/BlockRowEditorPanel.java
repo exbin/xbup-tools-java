@@ -34,6 +34,7 @@ import org.exbin.xbup.parser_tree.XBTTreeWriter;
 import org.exbin.xbup.plugin.XBCatalogPlugin;
 import org.exbin.xbup.plugin.XBRowEditor;
 import org.exbin.xbup.plugin.XBRowEditorCatalogPlugin;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Single row editor panel.
@@ -42,7 +43,7 @@ import org.exbin.xbup.plugin.XBRowEditorCatalogPlugin;
 public class BlockRowEditorPanel extends javax.swing.JPanel {
 
     private XBACatalog catalog;
-    private JComponent component = null;
+    private @Nullable JComponent component = null;
     private final java.util.ResourceBundle resourceBundle = App.getModule(LanguageModuleApi.class).getBundle(BlockRowEditorPanel.class);
 
     public BlockRowEditorPanel() {

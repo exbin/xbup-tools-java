@@ -27,7 +27,7 @@ import org.exbin.jaguif.file.api.FileType;
  */
 @NullMarked
 public class XbupFileFilter extends FileFilter implements FileType {
-    
+
     public static final String EXTENSION_PREFIX = "xb";
 
     @Override

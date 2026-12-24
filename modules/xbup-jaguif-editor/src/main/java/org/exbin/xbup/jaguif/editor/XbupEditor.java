@@ -30,7 +30,7 @@ import org.exbin.xbup.jaguif.editor.page.TextualPage;
 import org.exbin.xbup.jaguif.editor.page.XbupEditorPage;
 
 /**
- * Block editor.
+ * XBUP document editor.
  */
 @NullMarked
 public class XbupEditor {

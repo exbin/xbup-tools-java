@@ -22,6 +22,7 @@ import org.exbin.xbup.jaguif.client.api.ClientConnectionEvent;
 import org.exbin.xbup.jaguif.client.api.ClientConnectionListener;
 import org.exbin.jaguif.frame.api.FrameModuleApi;
 import org.exbin.xbup.jaguif.viewer.gui.XBDocStatusPanel;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Status panel handler.
@@ -31,7 +32,7 @@ public class StatusPanelHandler {
 
     private ResourceBundle resourceBundle;
 
-    private XBDocStatusPanel docStatusPanel;
+    private @Nullable XBDocStatusPanel docStatusPanel;
 
     public StatusPanelHandler() {
     }

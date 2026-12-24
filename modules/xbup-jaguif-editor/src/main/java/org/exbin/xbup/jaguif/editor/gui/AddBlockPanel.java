@@ -56,13 +56,12 @@ import org.exbin.xbup.jaguif.component.gui.ContextTypeChoicePanel;
 @NullMarked
 public class AddBlockPanel extends javax.swing.JPanel {
 
-    @Nullable
-    private XBTTreeNode parentNode;
-    private XBTTreeNode workNode = null;
+    private @Nullable XBTTreeNode parentNode;
+    private @Nullable XBTTreeNode workNode = null;
     private XBACatalog catalog;
-    private XBBlockType contextBlockType = null;
-    private XBBlockType catalogBlockType = null;
-    private ActionStateListener actionStateListener = null;
+    private @Nullable XBBlockType contextBlockType = null;
+    private @Nullable XBBlockType catalogBlockType = null;
+    private @Nullable ActionStateListener actionStateListener = null;
     private final java.util.ResourceBundle resourceBundle = App.getModule(LanguageModuleApi.class).getBundle(AddBlockPanel.class);
 
     public AddBlockPanel() {

@@ -49,6 +49,7 @@ import org.exbin.xbup.jaguif.component.XbupEditableTree;
 import org.exbin.xbup.jaguif.component.XbupTree;
 import org.exbin.xbup.jaguif.component.contribution.ExportItemContribution;
 import org.exbin.xbup.parser_tree.XBTTreeDocument;
+import org.jspecify.annotations.Nullable;
 
 /**
  * XBUP editor module.
@@ -57,12 +58,11 @@ import org.exbin.xbup.parser_tree.XBTTreeDocument;
 public class XbupEditorModule implements Module {
 
     public static final String MODULE_ID = ModuleUtils.getModuleIdByApi(XbupEditorModule.class);
-
     public static final String XBUP_POPUP_MENU_ID = MODULE_ID + ".xbupPopupMenu";
-    private static final String EDIT_ITEM_MENU_GROUP_ID = MODULE_ID + ".editItemMenuGroup";
-    private static final String EDIT_ITEM_TOOL_BAR_GROUP_ID = MODULE_ID + ".editItemToolBarGroup";
+    public static final String EDIT_ITEM_MENU_GROUP_ID = MODULE_ID + ".editItemMenuGroup";
+    public static final String EDIT_ITEM_TOOL_BAR_GROUP_ID = MODULE_ID + ".editItemToolBarGroup";
 
-    private ResourceBundle resourceBundle;
+    private @Nullable ResourceBundle resourceBundle;
     private XBACatalog catalog;
     private XBPluginRepository pluginRepository;
 

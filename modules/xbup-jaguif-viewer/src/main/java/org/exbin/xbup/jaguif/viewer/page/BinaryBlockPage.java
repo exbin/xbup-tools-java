@@ -63,7 +63,7 @@ public class BinaryBlockPage extends AbstractTabPagesComponent implements XbupVi
     protected final SimpleMessagePanel messagePanel = new SimpleMessagePanel();
     protected final BinEdDataComponent binaryComponent = new BinEdDataComponent(new BinEdComponentPanel());
     protected final BinaryToolbarPanel binaryToolbarPanel = new BinaryToolbarPanel();
-    protected XbupBlockState xbupBlock = null;
+    protected @Nullable XbupBlockState xbupBlock = null;
 
     protected GoToPositionAction goToPositionAction;
     protected EncodingsManager encodingsManager;

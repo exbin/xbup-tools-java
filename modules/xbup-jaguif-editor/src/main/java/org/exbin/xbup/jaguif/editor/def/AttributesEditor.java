@@ -57,13 +57,13 @@ public class AttributesEditor {
 
     public static final String TOOLBAR_ID = "AttributesEditor.toolBar";
 
+    protected final java.util.ResourceBundle resourceBundle = App.getModule(LanguageModuleApi.class).getBundle(AttributesEditor.class);
+
     protected AttributesPanel editorPanel = new AttributesPanel();
     protected final AttributesTableModel attributesTableModel = new AttributesTableModel();
     protected final DefaultEditItemActions editActions;
     protected XBACatalog catalog;
     protected JPopupMenu popupMenu;
-
-    protected final java.util.ResourceBundle resourceBundle = App.getModule(LanguageModuleApi.class).getBundle(AttributesEditor.class);
 
     protected AddAttributeAction addAttributeAction = new AddAttributeAction();
     protected RemoveAttributesAction removeAttributesAction = new RemoveAttributesAction();
@@ -158,7 +158,7 @@ public class AttributesEditor {
         };
         stateManager.changeActiveState(ContextEditItem.class, contextEditItem);
         editorPanel.addSelectionListener((lse) -> {
-            stateManager.changeActiveState(ContextEditItem.class, contextEditItem);        
+            stateManager.changeActiveState(ContextEditItem.class, contextEditItem);
         });
         ContextMonitoringRegistration contextRegistrar = contextModule.createMonitoringRegistrator();
         toolBarManager.buildToolBar(editorPanel.getToolBar(), "", contextRegistrar);
@@ -177,7 +177,6 @@ public class AttributesEditor {
         editorPanel.setAttributesTableModel(attributesTableModel);
 
         // TODO editorPanel.getSideToolBar(editActions);
-
         addAttributeAction.init();
         removeAttributesAction.init();
     }

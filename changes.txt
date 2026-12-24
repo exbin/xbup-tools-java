@@ -1,4 +1,5 @@
 Version 0.3.0
+- Added addon manager
 
 Version 0.2.2 (2024-01-22)
 - Reworked editor to inview editing

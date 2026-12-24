@@ -47,12 +47,12 @@ import org.exbin.xbup.parser_tree.XBTTreeNode;
 @NullMarked
 public class BinaryDataEditor {
 
+    protected final java.util.ResourceBundle resourceBundle = App.getModule(LanguageModuleApi.class).getBundle(BinaryDataEditor.class);
+
     protected BinaryDataPanel editorPanel = new BinaryDataPanel();
     protected XBACatalog catalog;
     protected JPopupMenu popupMenu;
     protected boolean extraBarsAdded = false;
-
-    protected final java.util.ResourceBundle resourceBundle = App.getModule(LanguageModuleApi.class).getBundle(BinaryDataEditor.class);
 
     protected ImportDataAction importDataAction = new ImportDataAction();
     protected ExportDataAction exportDataAction = new ExportDataAction();

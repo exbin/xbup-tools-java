@@ -64,18 +64,18 @@ import org.exbin.xbup.core.block.XBTBlock;
 @NullMarked
 public class XBPropertyTablePanel extends javax.swing.JPanel {
 
+    private final java.util.ResourceBundle resourceBundle = App.getModule(LanguageModuleApi.class).getBundle(XBPropertyTablePanel.class);
     private XBACatalog catalog;
     private final XBPropertyTableModel tableModel;
     private final XBPropertyTableCellRenderer valueCellRenderer;
     private final TableCellRenderer nameCellRenderer;
     private final XBPropertyTableCellEditor valueCellEditor;
-    private XBCXUiService uiService = null;
-    private XBPluginRepository pluginRepository = null;
+    private @Nullable XBCXUiService uiService = null;
+    private @Nullable XBPluginRepository pluginRepository = null;
 
     private Thread propertyThread;
     private final Semaphore valueFillingSemaphore;
     private XBTBlock block;
-    private final java.util.ResourceBundle resourceBundle = App.getModule(LanguageModuleApi.class).getBundle(XBPropertyTablePanel.class);
 
     public XBPropertyTablePanel() {
         tableModel = new XBPropertyTableModel();

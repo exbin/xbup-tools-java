@@ -32,7 +32,7 @@ import org.exbin.xbup.jaguif.component.gui.ParametersTableItem;
 public class ParametersTableModel extends AbstractTableModel {
 
     private final ResourceBundle resourceBundle = App.getModule(LanguageModuleApi.class).getBundle(ParametersTableModel.class);
-    private List<ParametersTableItem> parameters;
+    private List<ParametersTableItem> parameters = new ArrayList<>();
 
     private final String[] columnNames;
     private Class[] columnTypes = new Class[]{
@@ -47,7 +47,6 @@ public class ParametersTableModel extends AbstractTableModel {
             resourceBundle.getString("itemType"),
             resourceBundle.getString("itemValue")
         };
-        parameters = new ArrayList<>();
     }
 
     @Override

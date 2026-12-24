@@ -19,6 +19,7 @@ import java.util.ArrayList;
 import java.util.List;
 import org.exbin.xbup.jaguif.data.TableDataRow;
 import org.exbin.xbup.jaguif.data.TableDataSource;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Remote table model data source.
@@ -29,7 +30,7 @@ public class RemoteTableDataSource implements TableDataSource {
 
     private final String tableSourceId;
     private final DataStub dataStub;
-    private List<ColumnDefinition> columDefinition = null;
+    private @Nullable List<ColumnDefinition> columDefinition = null;
     private final List<RowsPageCache> pageCache = new ArrayList<>();
 
     public RemoteTableDataSource(DataStub dataStub, String tableSourceId) {

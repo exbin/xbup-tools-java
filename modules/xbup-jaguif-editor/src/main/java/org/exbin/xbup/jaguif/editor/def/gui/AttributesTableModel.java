@@ -22,6 +22,7 @@ import javax.swing.table.AbstractTableModel;
 import org.exbin.jaguif.App;
 import org.exbin.jaguif.language.api.LanguageModuleApi;
 import org.exbin.xbup.core.parser.token.XBAttribute;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Attributes list table model for item editing.
@@ -31,7 +32,7 @@ public class AttributesTableModel extends AbstractTableModel {
 
     protected final java.util.ResourceBundle resourceBundle = App.getModule(LanguageModuleApi.class).getBundle(AttributesTableModel.class);
     protected List<XBAttribute> attributes;
-    protected ChangeListener changeListener = null;
+    protected @Nullable ChangeListener changeListener = null;
 
     protected final String[] columnNames;
     protected Class[] columnTypes = new Class[]{

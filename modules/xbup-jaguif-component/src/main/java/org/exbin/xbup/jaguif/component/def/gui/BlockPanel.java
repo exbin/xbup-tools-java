@@ -28,6 +28,7 @@ import org.exbin.xbup.jaguif.component.def.BinaryDataViewer;
 import org.exbin.xbup.operation.undo.UndoRedo;
 import org.exbin.xbup.parser_tree.XBTTreeNode;
 import org.exbin.xbup.plugin.XBPluginRepository;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Block content panel - level 0.
@@ -36,7 +37,7 @@ import org.exbin.xbup.plugin.XBPluginRepository;
 public class BlockPanel extends javax.swing.JPanel {
 
     private final java.util.ResourceBundle resourceBundle = App.getModule(LanguageModuleApi.class).getBundle(BlockPanel.class);
-    private JComponent activeComponent = null;
+    private @Nullable JComponent activeComponent = null;
     private XBTTreeNode block;
     private XBACatalog catalog;
     private XBPluginRepository pluginRepository;

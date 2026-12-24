@@ -38,8 +38,7 @@ public class XbupBlockEditor {
     protected final java.util.ResourceBundle resourceBundle = App.getModule(LanguageModuleApi.class).getBundle(XbupBlockEditor.class);
     protected final XbupPagesPanel editorComponent = new XbupPagesPanel();
     protected XbupTree xbupTree;
-    @Nullable
-    protected XbupBlock xbupBlock;
+    protected @Nullable XbupBlock xbupBlock;
 
     public XbupBlockEditor() {
     }

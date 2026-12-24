@@ -24,6 +24,7 @@ import javax.swing.tree.DefaultTreeCellRenderer;
 import org.exbin.xbup.jaguif.document.XbupTreeDocument;
 import org.exbin.xbup.core.block.XBBlockDataMode;
 import org.exbin.xbup.parser_tree.XBTTreeNode;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Tree cell renderer for XBUP document tree.
@@ -31,12 +32,11 @@ import org.exbin.xbup.parser_tree.XBTTreeNode;
 @NullMarked
 public class XBDocTreeCellRenderer extends DefaultTreeCellRenderer {
 
-    private XbupTreeDocument treeDocument;
-    private final ImageIcon dataBlockIcon;
+    protected @Nullable XbupTreeDocument treeDocument;
+    protected final ImageIcon dataBlockIcon = new ImageIcon(getClass().getResource("/org/exbin/xbup/jaguif/document/resources/icons/16px/data-block.png"));
 
     public XBDocTreeCellRenderer() {
         super();
-        dataBlockIcon = new ImageIcon(getClass().getResource("/org/exbin/xbup/jaguif/document/resources/icons/16px/data-block.png"));
     }
 
     @Override

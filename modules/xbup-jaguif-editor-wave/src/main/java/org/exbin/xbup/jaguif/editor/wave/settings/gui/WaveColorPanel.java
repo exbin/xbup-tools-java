@@ -29,6 +29,7 @@ import org.exbin.jaguif.options.settings.api.SettingsModifiedListener;
 import org.exbin.jaguif.options.settings.api.SettingsComponent;
 import org.exbin.jaguif.options.settings.api.SettingsOptionsProvider;
 import org.exbin.xbup.jaguif.editor.wave.settings.WaveColorInference;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Wave editor color selection panel.
@@ -38,7 +39,7 @@ public class WaveColorPanel extends javax.swing.JPanel implements SettingsCompon
 
     protected final ResourceBundle resourceBundle = App.getModule(LanguageModuleApi.class).getBundle(WaveColorPanel.class);
 
-    protected SettingsModifiedListener settingsModifiedListener;
+    protected @Nullable SettingsModifiedListener settingsModifiedListener;
     protected WaveColorInference waveColorInference;
 
     public WaveColorPanel() {

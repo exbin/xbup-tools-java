@@ -26,6 +26,7 @@ import org.exbin.jaguif.options.settings.api.SettingsModifiedListener;
 import org.exbin.jaguif.options.settings.api.SettingsComponent;
 import org.exbin.jaguif.options.settings.api.SettingsOptionsProvider;
 import org.exbin.xbup.jaguif.editor.wave.WaveColorState;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Wave editor color selection panel.
@@ -35,7 +36,7 @@ public class WaveColorSettingsPanel extends javax.swing.JPanel implements Settin
 
     protected final ResourceBundle resourceBundle = App.getModule(LanguageModuleApi.class).getBundle(WaveColorSettingsPanel.class);
 
-    protected SettingsModifiedListener settingsModifiedListener;
+    protected @Nullable SettingsModifiedListener settingsModifiedListener;
     protected WaveColorState waveColorState;
     protected final WaveColorPanel colorPanel;
 

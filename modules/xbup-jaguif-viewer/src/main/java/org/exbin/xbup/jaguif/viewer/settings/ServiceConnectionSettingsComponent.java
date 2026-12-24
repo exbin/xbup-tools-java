@@ -19,6 +19,7 @@ import org.jspecify.annotations.NullMarked;
 import org.exbin.xbup.jaguif.viewer.settings.gui.ServiceConnectionPanel;
 import org.exbin.jaguif.options.settings.api.SettingsComponent;
 import org.exbin.jaguif.options.settings.api.SettingsComponentProvider;
+import org.jspecify.annotations.Nullable;
 
 /**
  * XBUP service settings component.
@@ -28,7 +29,7 @@ public class ServiceConnectionSettingsComponent implements SettingsComponentProv
 
     public static final String PAGE_ID = "serviceConnection";
 
-    private ServiceConnectionPanel panel;
+    private @Nullable ServiceConnectionPanel panel;
 
     @Override
     public SettingsComponent createComponent() {

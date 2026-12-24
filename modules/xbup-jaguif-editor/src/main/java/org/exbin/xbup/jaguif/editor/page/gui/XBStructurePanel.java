@@ -39,6 +39,7 @@ import org.exbin.xbup.jaguif.component.XbupTree;
 import org.exbin.xbup.jaguif.component.block.XbupBlock;
 import org.exbin.xbup.jaguif.component.gui.XBDocTreePanel;
 import org.exbin.xbup.jaguif.editor.page.XbupEditorBlockPage;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Panel for document structure visualization.
@@ -54,9 +55,9 @@ public class XBStructurePanel extends javax.swing.JPanel {
     private final XBDocTreePanel treePanel;
     private final XBBlockListPanel blockListPanel;
     private List<XbupEditorBlockPage> blockPages = new ArrayList<>();
-    private XbupEditorBlockPage activePage = null;
+    private @Nullable XbupEditorBlockPage activePage = null;
     private XbupTree xbupTree;
-    private XBTBlock selectedBlock = null;
+    private @Nullable XBTBlock selectedBlock = null;
 
     public XBStructurePanel() {
         initComponents();
